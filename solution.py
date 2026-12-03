@@ -5,4 +5,8 @@ def busiest_window(deliveries: list[int], k: int) -> int:
     window length. Bounds: 1 <= k <= len(deliveries) <= 10^5 and
     0 <= deliveries[i] <= 10^4.
     """
-    raise NotImplementedError
+    s = best = sum(deliveries[:k])
+    for i in range(k, len(deliveries)):
+        s += deliveries[i] - deliveries[i - k]
+        best = max(best, s)
+    return best
